@@ -67,7 +67,7 @@ export const createInitialState = (playerData: Partial<Player>[]): GameState => 
     history: ['Match Started'],
     consecutiveSixes: 0,
     turnTimeLeft: 15,
-    khuaMode: true, // Internal mode for capturing tokens
+    khuaMode: true, // Internal flag for capturing opponent tokens
     khuaTurnsLeft: 999
   };
 };
@@ -89,7 +89,6 @@ export const getBestBotMove = (state: GameState): number | null => {
   const player = state.players[state.currentPlayerIndex];
   const dice = state.diceValue;
   if (dice === null) return null;
-
   const movableTokens = player.tokens.filter(t => canMoveToken(t, dice));
   if (movableTokens.length === 0) return null;
 
@@ -102,8 +101,7 @@ export const getBestBotMove = (state: GameState): number | null => {
     if (token.position === -1 && dice === 6) score += 500;
     if (futurePos === 57) score += 1000;
     if (futurePos > 51) score += 100;
-
-    if (state.khuaMode && futurePos < 51 && !SAFE_INDICES.includes(futurePos)) {
+    if (futurePos < 51 && !SAFE_INDICES.includes(futurePos)) {
       const myCoords = getGridCoords(token.playerColor, futurePos, token.id);
       const targets = state.players.filter(p => p.id !== player.id).some(p => 
         p.tokens.some(t => {
@@ -116,13 +114,11 @@ export const getBestBotMove = (state: GameState): number | null => {
     }
     if (SAFE_INDICES.includes(futurePos)) score += 300;
     score += token.position;
-
     if (score > maxScore) {
       maxScore = score;
       bestTokenId = token.id;
     }
   });
-
   return bestTokenId;
 };
 
@@ -141,14 +137,12 @@ export const processMove = (state: GameState, tokenId: number): GameState => {
   }
 
   const killOccurred = checkCollisions(newState, player.id, token);
-
   const allFinished = player.tokens.every(t => t.position === 57);
   if (allFinished && !newState.winners.includes(player.id)) {
     newState.winners.push(player.id);
   }
 
   const extraTurn = state.diceValue === 6 || killOccurred;
-
   if (!extraTurn) {
     newState.currentPlayerIndex = (newState.currentPlayerIndex + 1) % newState.players.length;
     newState.consecutiveSixes = 0;
@@ -163,14 +157,12 @@ export const processMove = (state: GameState, tokenId: number): GameState => {
       newState.consecutiveSixes = 0;
     }
   }
-  
   newState.diceValue = null;
   newState.turnTimeLeft = 15;
   return newState;
 };
 
 const checkCollisions = (state: GameState, movingPlayerId: string, movedToken: Token): boolean => {
-  if (!state.khuaMode) return false;
   if (movedToken.position < 0 || movedToken.position >= 51) return false;
   if (SAFE_INDICES.includes(movedToken.position)) return false;
 
@@ -179,7 +171,6 @@ const checkCollisions = (state: GameState, movingPlayerId: string, movedToken: T
 
   state.players.forEach(p => {
     if (p.id === movingPlayerId) return;
-
     const opponentTokensOnCell = p.tokens.filter(t => {
       if (t.position < 0 || t.position >= 51) return false;
       const otherCoords = getGridCoords(t.playerColor, t.position, t.id);
@@ -192,6 +183,5 @@ const checkCollisions = (state: GameState, movingPlayerId: string, movedToken: T
       state.history.unshift(`CAPTURED! ${state.players.find(p => p.id === movingPlayerId)?.name} sent ${p.name} home!`);
     }
   });
-
   return killCount > 0;
 };

@@ -3,10 +3,10 @@ import { UserProfile, Tournament } from '../types';
 
 /**
  * Mock Cloud Database Engine
- * Simulates a real-time cloud backend (Firebase/Supabase style)
+ * Mimics a real-time cloud backend (Firebase style) for GitHub Pages compatibility.
  */
 class MockCloudDB {
-  private STORAGE_KEY = 'ludo_pro_cloud_v1';
+  private STORAGE_KEY = 'ludo_pro_cloud_v2';
 
   constructor() {
     this.seedDefaults();
@@ -20,7 +20,7 @@ class MockCloudDB {
             id: 'u-demo-1',
             username: 'Pro_Champion',
             email: 'pro@ludo.com',
-            password: 'password123', // In real cloud, this would be hashed
+            password: 'password123',
             avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Pro',
             level: 25,
             rank_name: 'Diamond',
@@ -78,16 +78,12 @@ class MockCloudDB {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
   }
 
-  /**
-   * Simulates network latency (500ms - 1s)
-   */
   private async simulateNetwork() {
-    const delay = 500 + Math.random() * 500;
+    const delay = 300 + Math.random() * 400;
     return new Promise(resolve => setTimeout(resolve, delay));
   }
 
-  // --- AUTH CLOUD METHODS ---
-
+  // Auth Methods
   async findUserByEmail(email: string) {
     await this.simulateNetwork();
     const data = this.getData();
@@ -113,16 +109,15 @@ class MockCloudDB {
       stats_win_rate: 0,
       stats_tournament_wins: 0,
       stats_best_streak: 0,
-      country: 'Global',
-      country_code: 'UN'
+      country: 'Bangladesh',
+      country_code: 'BD'
     };
     data.users.push(newUser);
     this.saveData(data);
     return newUser;
   }
 
-  // --- TOURNAMENT CLOUD METHODS ---
-
+  // Tournament Methods
   async getTournaments() {
     await this.simulateNetwork();
     return this.getData().tournaments;

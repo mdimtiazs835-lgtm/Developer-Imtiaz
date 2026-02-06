@@ -2,7 +2,7 @@
 import { UserProfile } from '../types';
 import { cloudDB } from './cloudDB';
 
-const AUTH_KEY = 'ludo_pro_session';
+const AUTH_KEY = 'ludo_pro_session_v2';
 
 class AuthService {
   private currentUser: UserProfile | null = null;
@@ -31,8 +31,8 @@ class AuthService {
       avatar: dbUser.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${dbUser.username}`,
       level: Number(dbUser.level || 1),
       rank: dbUser.rank_name || 'Bronze',
-      country: dbUser.country || 'Global',
-      countryCode: dbUser.country_code || 'UN',
+      country: dbUser.country || 'Bangladesh',
+      countryCode: dbUser.country_code || 'BD',
       status: 'Online',
       balance: Number(dbUser.balance || 0),
       bonusBalance: Number(dbUser.bonus_balance || 0),
@@ -53,7 +53,6 @@ class AuthService {
 
   async login(email: string, pass: string): Promise<UserProfile> {
     const user = await cloudDB.findUserByEmail(email);
-    
     if (user && user.password === pass) {
       this.currentUser = this.mapUser(user);
       localStorage.setItem(AUTH_KEY, JSON.stringify(this.currentUser));
@@ -70,7 +69,6 @@ class AuthService {
 
     const avatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`;
     const newUser = await cloudDB.createUser({ username, email, password, avatar });
-    
     this.currentUser = this.mapUser(newUser);
     localStorage.setItem(AUTH_KEY, JSON.stringify(this.currentUser));
     this.notify();

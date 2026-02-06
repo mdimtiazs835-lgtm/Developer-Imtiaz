@@ -42,7 +42,7 @@ const Landing: React.FC = () => {
           </Link>
         </div>
 
-        {/* Floating Board Preview (Abstract) */}
+        {/* Floating Board Preview */}
         <div className="mt-20 w-full max-w-4xl bg-slate-50 rounded-[50px] p-4 border border-slate-100 shadow-2xl relative group">
            <img src="https://images.unsplash.com/photo-1611996598533-4b1fba40a889?auto=format&fit=crop&q=80&w=1200" className="w-full h-[400px] object-cover rounded-[40px] opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700" alt="Ludo App Preview" />
            <div className="absolute inset-0 flex items-center justify-center">
@@ -85,29 +85,6 @@ const Landing: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Social Proof */}
-      <section className="py-20 px-6 border-y border-slate-100">
-         <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-12 md:gap-24 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-            <span className="font-black text-2xl tracking-tighter">UNITY</span>
-            <span className="font-black text-2xl tracking-tighter">GOOGLE PLAY</span>
-            <span className="font-black text-2xl tracking-tighter">ESPORTS PRO</span>
-            <span className="font-black text-2xl tracking-tighter">VERIFIED</span>
-         </div>
-      </section>
-
-      {/* Footer CTA */}
-      <section className="py-32 px-6 text-center">
-         <div className="max-w-3xl mx-auto bg-slate-900 text-white rounded-[50px] p-12 md:p-20 relative overflow-hidden shadow-2xl">
-            <div className="relative z-10">
-              <h2 className="text-4xl md:text-6xl font-black italic uppercase tracking-tighter mb-8 leading-none">Ready to <br/> be a Champion?</h2>
-              <Link to="/auth?mode=register" className="inline-block bg-blue-600 text-white px-12 py-5 rounded-3xl font-black uppercase tracking-widest shadow-2xl hover:bg-blue-500 transition-all active:scale-95">
-                 Start Playing For Free
-              </Link>
-            </div>
-            <Trophy size={300} className="absolute -right-20 -bottom-20 text-white/5 -rotate-12" />
-         </div>
       </section>
 
       <footer className="py-12 border-t border-slate-100 text-center text-slate-400 font-bold text-[10px] uppercase tracking-widest">
